@@ -4,9 +4,9 @@
 
 ## 🎬 Demo video
 
-[![Evenly demo: click to watch the full video with narration](docs/demo/preview.gif)](docs/demo/Evenly-demo.mp4)
+https://github.com/user-attachments/assets/bf78c26a-f459-485d-9e37-c2fa76201873
 
-**[▶ Watch the full demo (2½ min, narrated, captioned)](docs/demo/Evenly-demo.mp4)**. Direct download: [Evenly-demo.mp4](https://github.com/MAnasBhatti/evenly-expense-splitter/raw/main/docs/demo/Evenly-demo.mp4)
+<sub>2½ min · narrated · captioned. If the player doesn't load, [download Evenly-demo.mp4](https://github.com/MAnasBhatti/evenly-expense-splitter/raw/main/docs/demo/Evenly-demo.mp4).</sub>
 
 The video walks through the whole product with three real accounts:
 1. **Anas** signs up and creates the group *Flat 4B — G-11*
@@ -18,7 +18,7 @@ The video walks through the whole product with three real accounts:
 7. **Sara settles up** by JazzCash, and every balance updates instantly
 8. The **activity feed** and **dashboard**
 
-<sub>Recorded from the real app with Playwright, narrated with an open-source text-to-speech voice (Kokoro, "Michael"), captions burned in with ffmpeg. Scripts: [`docs/demo`](docs/demo).</sub>
+<sub>Recorded from the real app with Playwright, narrated with an open-source text-to-speech voice (Kokoro, "Heart"), captions burned in with ffmpeg. Scripts: [`docs/demo`](docs/demo).</sub>
 
 ---
 
