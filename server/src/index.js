@@ -4,13 +4,26 @@ import { cleanupDemoData } from './services/demo.js';
 
 const port = process.env.PORT || 4000;
 
-await migrate();
-console.log('✓ database schema ready');
-
+// Start serving immediately; connect to the database in the background and
+// keep retrying, so a missing/late DATABASE_URL never crash-loops the service.
 const app = createApp();
 app.listen(port, () => console.log(`Evenly API listening on :${port}`));
 
-// Housekeeping: purge day-old demo sandboxes hourly
-const sweep = () => cleanupDemoData().catch((e) => console.error('demo cleanup failed', e.message));
-sweep();
-setInterval(sweep, 60 * 60 * 1000).unref();
+async function connect(attempt = 1) {
+  if (!process.env.DATABASE_URL) {
+    console.error('DATABASE_URL is not set — add it in the service environment settings.');
+    return;
+  }
+  try {
+    await migrate();
+    console.log('✓ database schema ready');
+    const sweep = () => cleanupDemoData().catch((e) => console.error('demo cleanup failed', e.message));
+    sweep();
+    setInterval(sweep, 60 * 60 * 1000).unref();
+  } catch (e) {
+    const wait = Math.min(60, attempt * 5);
+    console.error(`database not reachable (${e.message}); retrying in ${wait}s`);
+    setTimeout(() => connect(attempt + 1), wait * 1000);
+  }
+}
+connect();
