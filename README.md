@@ -1,0 +1,60 @@
+# Evenly: split the bill, not the friendship
+
+Evenly is a Splitwise-style expense splitter for roommates, trips and hostel mates. You create groups, add expenses, and it works out who owes whom and records payments when you settle up.
+
+| Layer | Stack | Hosted on |
+|---|---|---|
+| Frontend | React 19 + Vite, hand-written CSS design system, lucide icons | Vercel |
+| Backend | Node 22 + Express 5, JWT auth, Zod validation | Render |
+| Database | PostgreSQL (raw SQL via `pg`) | Supabase |
+
+## Features
+- **Groups**: emoji, currency, invite links (with WhatsApp share and reset), add members by email, leave/remove (only once settled), delete (admin)
+- **Expenses**: equal / exact / percentage splits, 8 categories, dates, edit & delete (soft-delete)
+- **Automatic balances**: computed live with SQL aggregation; nets always sum to zero
+- **Debt simplification**: greedy matching, at most *n − 1* payments
+- **Settle up**: record payments with notes, undo payments
+- **Activity feed**, **dashboard** totals, and a **one-click demo sandbox** (auto-deleted after 24h)
+
+## Design system
+- **Color, 60-30-10**: Paper `#F4F1EA` (60%), Forest `#0F2E26` (30%), Lime `#D2F36B` (10%, used only for primary actions). Text contrast is at least 4.5:1 everywhere.
+- **Type**: Instrument Serif (editorial display) + Geist (UI) + Geist Mono (all money, tabular figures)
+- **Spacing**: 4-pt scale; 128px section rhythm on the landing page, tighter rhythm in the app
+- Photography was generated in Figma; see `client/scripts/fetch-images.mjs`
+
+## Data model
+```
+users ──< group_members >── groups
+  │                           ├──< expenses ──< expense_splits >── users
+  │                           └──< settlements (from_user → to_user)
+```
+Money is stored as `BIGINT` minor units (paisa). Each person's balance is:
+`net = paid − own shares + payments sent − payments received`.
+
+## Run locally
+```bash
+# API
+cd server && cp .env.example .env   # set DATABASE_URL + JWT_SECRET
+npm install && npm run dev          # http://localhost:4000 (auto-migrates)
+npm test                            # 16 tests (spins up an embedded Postgres)
+
+# Web
+cd client && cp .env.example .env   # VITE_API_URL=http://localhost:4000
+npm install && npm run dev          # http://localhost:5173
+```
+
+## API
+```
+POST /api/auth/register | /login | /demo     GET /api/auth/me
+GET|POST /api/groups                          GET /api/groups/invite/:code   POST /api/groups/join/:code
+GET|PATCH|DELETE /api/groups/:id              POST /api/groups/:id/invite/reset
+POST /api/groups/:id/members                  DELETE /api/groups/:id/members/:userId
+GET|POST /api/groups/:id/expenses             PUT|DELETE /api/groups/:id/expenses/:expenseId
+GET /api/groups/:id/balances                  GET /api/groups/:id/activity
+GET|POST /api/groups/:id/settlements          DELETE /api/groups/:id/settlements/:settlementId
+```
+
+## Deployment
+- **Render** (root `server`): build `npm install`, start `npm start`; env `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`
+- **Vercel** (root `client`): framework Vite; env `VITE_API_URL=https://<render-service>.onrender.com`
+- Free Render instances sleep after 15 minutes idle. The frontend pings `/api/health` on load to wake the API early.
