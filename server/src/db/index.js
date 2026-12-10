@@ -15,7 +15,7 @@ function sslConfig(url) {
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: sslConfig(process.env.DATABASE_URL),
-  max: 10,
+  max: process.env.VERCEL ? 3 : 10,
 });
 
 export const query = (text, params) => pool.query(text, params);
