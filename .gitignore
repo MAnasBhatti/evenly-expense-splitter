@@ -3,5 +3,4 @@ dist
 .env
 .env.*
 !.env.example
-client/public/images/*.png
 .DS_Store

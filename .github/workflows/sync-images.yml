@@ -1,0 +1,26 @@
+name: Sync site photos
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sync-images.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos from the live site
+        run: |
+          mkdir -p client/public/images
+          for f in hero-dinner.png roommates.png trip.png; do
+            curl -fsSL "https://evenly-splitter.vercel.app/images/$f" -o "client/public/images/$f"
+          done
+          ls -la client/public/images
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f client/public/images/*.png
+          git diff --cached --quiet || git commit -m "Store site photos in the repo"
+          git push
