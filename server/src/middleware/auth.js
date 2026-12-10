@@ -1,10 +1,11 @@
 import jwt from 'jsonwebtoken';
 import { query } from '../db/index.js';
+import { getEnv } from '../config.js';
 
-export const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me';
+const jwtSecret = () => getEnv('JWT_SECRET') || 'dev-only-secret-change-me';
 
 export function signToken(user) {
-  return jwt.sign({ sub: user.id, name: user.name }, JWT_SECRET, { expiresIn: '30d' });
+  return jwt.sign({ sub: user.id, name: user.name }, jwtSecret(), { expiresIn: '30d' });
 }
 
 export function requireAuth(req, res, next) {
@@ -12,7 +13,7 @@ export function requireAuth(req, res, next) {
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ error: 'Please sign in' });
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
+    const payload = jwt.verify(token, jwtSecret());
     req.userId = Number(payload.sub);
     next();
   } catch {

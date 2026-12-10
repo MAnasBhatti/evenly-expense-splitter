@@ -83,7 +83,7 @@ router.patch('/:groupId', requireGroupMember, async (req, res) => {
   const data = parse(schemas.group.partial(), req.body);
   const { rows } = await query(
     'UPDATE groups SET name=COALESCE($2,name), emoji=COALESCE($3,emoji), currency=COALESCE($4,currency) WHERE id=$1 RETURNING *',
-    [req.groupId, data.name, data.emoji, data.currency],
+    [req.groupId, data.name ?? null, data.emoji ?? null, data.currency ?? null],
   );
   res.json({ group: rows[0] });
 });

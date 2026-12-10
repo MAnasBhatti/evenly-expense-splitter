@@ -7,15 +7,16 @@ import authRoutes from './routes/auth.js';
 import groupRoutes from './routes/groups.js';
 import ledgerRoutes from './routes/ledger.js';
 import { query } from './db/index.js';
+import { getEnv } from './config.js';
 
 export function createApp() {
   const app = express();
 
   // CORS: allow the Vercel frontend (comma-separated list) + local dev
-  const allowed = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  const allowed = (getEnv('CORS_ORIGIN') || 'http://localhost:5173')
     .split(',').map((s) => s.trim()).filter(Boolean);
   // Optional regex for Vercel preview URLs, e.g. ^https://evenly-[a-z0-9-]+\.vercel\.app$
-  const allowedRegex = process.env.CORS_ORIGIN_REGEX ? new RegExp(process.env.CORS_ORIGIN_REGEX) : null;
+  const allowedRegex = getEnv('CORS_ORIGIN_REGEX') ? new RegExp(getEnv('CORS_ORIGIN_REGEX')) : null;
   app.use(cors({
     origin(origin, cb) {
       const ok = !origin || allowed.includes('*') || allowed.includes(origin) || (allowedRegex && allowedRegex.test(origin));

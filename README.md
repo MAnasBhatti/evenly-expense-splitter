@@ -5,8 +5,8 @@ Evenly is a Splitwise-style expense splitter for roommates, trips and hostel mat
 | Layer | Stack | Hosted on |
 |---|---|---|
 | Frontend | React 19 + Vite, hand-written CSS design system, lucide icons | Vercel |
-| Backend | Node 22 + Express 5, JWT auth, Zod validation | Render |
-| Database | PostgreSQL (raw SQL via `pg`) | Supabase |
+| Backend | Express 5, JWT auth, Zod validation | **Supabase Edge Function** `evenly-api` (live) · Render (`evenly-api`, optional) |
+| Database | PostgreSQL | Supabase (`evenly` project) |
 
 ## Features
 - **Groups**: emoji, currency, invite links (with WhatsApp share and reset), add members by email, leave/remove (only once settled), delete (admin)
@@ -55,6 +55,14 @@ GET|POST /api/groups/:id/settlements          DELETE /api/groups/:id/settlements
 ```
 
 ## Deployment
+**Live:** https://evenly-splitter.vercel.app → API `https://cpaipsegvinbgdwcpbgp.supabase.co/functions/v1/evenly-api`
+
+The API runs as a Supabase Edge Function, so it reaches the database through Supabase's built-in
+`SUPABASE_DB_URL`: no database password is configured anywhere. `server/src` is the single source of
+truth; `supabase/build-edge.sh` assembles `supabase/functions/evenly-api` from it plus a postgres.js adapter
+(`supabase/edge-src`). Deploy with `supabase functions deploy evenly-api --no-verify-jwt` (the API checks its own JWTs).
+
+The same code also runs on Node (Render/Vercel) when `DATABASE_URL` is set:
 - **Render** (root `server`): build `npm install`, start `npm start`; env `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`
 - **Vercel** (root `client`): framework Vite; env `VITE_API_URL=https://<render-service>.onrender.com`
 - Free Render instances sleep after 15 minutes idle. The frontend pings `/api/health` on load to wake the API early.

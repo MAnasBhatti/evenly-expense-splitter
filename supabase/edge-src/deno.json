@@ -1,0 +1,13 @@
+{
+  "imports": {
+    "express": "npm:express@5.1.0",
+    "cors": "npm:cors@2.8.5",
+    "helmet": "npm:helmet@8.1.0",
+    "compression": "./src/noop-compression.js",
+    "bcryptjs": "npm:bcryptjs@3.0.2",
+    "jsonwebtoken": "npm:jsonwebtoken@9.0.2",
+    "zod": "npm:zod@3.25.76",
+    "nanoid": "npm:nanoid@5.1.5",
+    "postgres": "npm:postgres@3.4.7"
+  }
+}
