@@ -1,5 +1,27 @@
 # Evenly: split the bill, not the friendship
 
+**Live app:** https://evenly-splitter.vercel.app
+
+## 🎬 Demo video
+
+[![Evenly demo: click to watch the full video with narration](docs/demo/preview.gif)](docs/demo/Evenly-demo.mp4)
+
+**[▶ Watch the full demo (2½ min, narrated, captioned)](docs/demo/Evenly-demo.mp4)**. Direct download: [Evenly-demo.mp4](https://github.com/MAnasBhatti/evenly-expense-splitter/raw/main/docs/demo/Evenly-demo.mp4)
+
+The video walks through the whole product with three real accounts:
+1. **Anas** signs up and creates the group *Flat 4B — G-11*
+2. He copies the **invite link** and shares it
+3. **Ali** opens the link on his phone, creates an account and **joins in one tap**. Sara joins the same way
+4. Ali adds *Weekly groceries, Rs 3,000*, split **equally**
+5. Anas adds *Electricity bill, Rs 6,000*, split **by percentage** (25 / 25 / 50)
+6. Live **balances** and the **fewest-payments** suggestions
+7. **Sara settles up** by JazzCash, and every balance updates instantly
+8. The **activity feed** and **dashboard**
+
+<sub>Recorded from the real app with Playwright, narrated with an open-source text-to-speech voice (Kokoro, "Michael"), captions burned in with ffmpeg. Scripts: [`docs/demo`](docs/demo).</sub>
+
+---
+
 Evenly is a Splitwise-style expense splitter for roommates, trips and hostel mates. You create groups, add expenses, and it works out who owes whom and records payments when you settle up.
 
 | Layer | Stack | Hosted on |

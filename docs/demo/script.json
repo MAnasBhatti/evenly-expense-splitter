@@ -1,0 +1,50 @@
+[
+ [
+  "intro",
+  "Welcome to my new project. Evenly: split the bill, not the friendship."
+ ],
+ [
+  "landing",
+  "Evenly is a shared expense tracker for roommates, trips and hostel mates. It works out who owes whom, and settles everything in the fewest possible payments. Every rupee is tracked down to the paisa."
+ ],
+ [
+  "signup",
+  "Let's start by creating an account. I'll sign up as Anas."
+ ],
+ [
+  "group",
+  "Next, I create a group for our flat. I pick an icon, give it a name, and choose the currency."
+ ],
+ [
+  "invite",
+  "Every group gets its own invite link. I copy it, and share it with my roommate Ali on WhatsApp."
+ ],
+ [
+  "join",
+  "Ali opens the link, creates his account, and joins the group with a single tap. Sara joins the same way."
+ ],
+ [
+  "expense1",
+  "Ali bought the weekly groceries for three thousand rupees. He adds the expense and splits it equally between the three of us."
+ ],
+ [
+  "expense2",
+  "I paid the electricity bill, six thousand rupees. Sara ran the AC the most, so I split it by percentage. Evenly checks that the shares add up perfectly."
+ ],
+ [
+  "balances",
+  "Balances are calculated live. My position card shows what the group owes me, and Evenly suggests the fewest payments needed to settle everyone."
+ ],
+ [
+  "settle",
+  "Sara owes me the most, so she pays me back by JazzCash. She taps Settle up, records the payment, and every balance updates instantly."
+ ],
+ [
+  "activity",
+  "Every expense and payment shows up in the activity feed, and the dashboard sums up all of my groups at a glance."
+ ],
+ [
+  "outro",
+  "Thanks for watching. Try Evenly yourself at evenly splitter dot vercel dot app."
+ ]
+]
