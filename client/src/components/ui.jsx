@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X, Utensils, Home, Plane, Zap, ShoppingBasket, ShoppingBag, PartyPopper, Receipt } from 'lucide-react';
 import { avatarColor, initials, money } from '../lib/format.js';
+import { useCountUp } from '../lib/motion.js';
 
 export function Logo({ light = false }) {
   return (
@@ -33,7 +34,8 @@ export function AvatarStack({ people = [], max = 4, size = 30 }) {
 }
 
 export function Money({ value, currency, sign, abs, className = '' }) {
-  return <span className={`money ${className}`}>{money(value, currency, { sign, abs })}</span>;
+  const shown = useCountUp(value, { duration: 800 });
+  return <span className={`money ${className}`}>{money(Math.round(shown), currency, { sign, abs })}</span>;
 }
 
 export function Modal({ title, subtitle, onClose, children, width = 520 }) {

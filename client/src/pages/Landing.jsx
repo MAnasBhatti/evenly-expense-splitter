@@ -7,6 +7,7 @@ import {
 import { Logo, Avatar } from '../components/ui.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useToast } from '../components/Toast.jsx';
+import { useCountUp, useInView } from '../lib/motion.js';
 
 function Photo({ src, alt, className = '' }) {
   const [failed, setFailed] = useState(false);
@@ -33,13 +34,18 @@ function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => {
+      setScrolled(window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty('--scroll', max > 0 ? String(window.scrollY / max) : '0');
+    };
     on(); window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
   const links = [['#features', 'Features'], ['#how', 'How it works'], ['#math', 'The math'], ['#uses', 'Use cases'], ['#faq', 'FAQ']];
   return (
     <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+      <span className="scroll-progress" aria-hidden="true" />
       <div className="container nav-inner">
         <Link to="/" aria-label="Evenly home"><Logo /></Link>
         <nav className={`nav-links ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
@@ -80,8 +86,16 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <span className="eyebrow rise" style={{ '--d': '0ms' }}>For roommates, trips & hostel mates</span>
-          <h1 className="display hero-title rise" style={{ '--d': '80ms' }}>
-            Split the bill,<br /><em>not</em> the friendship.
+          <h1 className="display hero-title" aria-label="Split the bill, not the friendship.">
+            {[['Split', 'the', 'bill,'], ['not', 'the', 'friendship.']].map((line, li) => (
+              <span className="line" key={li} aria-hidden="true">
+                {line.map((w, wi) => {
+                  const i = li * 3 + wi;
+                  const word = <span className="w" style={{ '--i': i }}>{w}</span>;
+                  return <span key={w + i}>{li === 1 && wi === 0 ? <em>{word}</em> : word}{wi < line.length - 1 ? ' ' : ''}</span>;
+                })}
+              </span>
+            ))}
           </h1>
           <p className="hero-sub rise" style={{ '--d': '160ms' }}>
             Log shared expenses in seconds. Evenly works out who owes whom, cuts the payments down to the fewest
@@ -101,30 +115,14 @@ function Hero() {
         </div>
 
         <div className="hero-visual rise" style={{ '--d': '200ms' }}>
-          <Photo src="/images/hero-dinner.png" alt="Friends sharing dinner and laughing" className="hero-photo" />
-          <div className="float-card fc-expense">
-            <div className="fc-row">
-              <span className="fc-emoji">🍛</span>
-              <div>
-                <strong>Biryani night</strong>
-                <span className="subtle">Paid by you · split 4 ways</span>
-              </div>
-              <span className="money fc-amount">Rs 3,600</span>
-            </div>
-            <div className="fc-split">
-              {['You', 'Ali Raza', 'Sara Khan', 'Bilal Ahmed'].map((n, i) => (
-                <span key={n}><Avatar name={n} id={i + 3} size={26} /><span className="money">900</span></span>
-              ))}
-            </div>
-          </div>
-          <div className="float-card fc-balance">
-            <span className="subtle tiny">Your balance · Flat 4B</span>
-            <span className="money fc-big pos">+Rs 12,450</span>
-            <div className="fc-owes">
-              <Avatar name="Sara Khan" id={5} size={28} />
-              <span><strong>Sara</strong> owes you <span className="money">Rs 900</span></span>
-              <button className="btn btn-primary btn-sm" tabIndex={-1}>Settle up</button>
-            </div>
+          <span className="hero-glow" aria-hidden="true" />
+          <Photo src="/images/hero-dinner.png" alt="Friends sharing dinner and laughing" className="hero-photo kenburns" />
+          <div className="badge-spin" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+              <text><textPath href="#ring" textLength="272" lengthAdjust="spacing">SPLIT FAIRLY • SETTLE FAST • STAY FRIENDS •</textPath></text>
+            </svg>
+            <span className="badge-core">=</span>
           </div>
         </div>
       </div>
@@ -150,6 +148,20 @@ function TrustStrip() {
   );
 }
 
+function spotlight(e) {
+  const tile = e.target.closest('.tile');
+  if (!tile) return;
+  const r = tile.getBoundingClientRect();
+  tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
+
+function CountTo({ to, from = 0, className }) {
+  const [ref, inView] = useInView();
+  const v = useCountUp(inView ? to : from, { duration: 1400 });
+  return <span ref={ref} className={className}>{Math.round(inView ? v : from)}</span>;
+}
+
 function Features() {
   return (
     <section className="section" id="features">
@@ -160,7 +172,7 @@ function Features() {
           <p className="section-sub">Four building blocks: groups, expenses, balances and settling up. Each one built carefully.</p>
         </div>
 
-        <div className="bento">
+        <div className="bento" onMouseMove={spotlight}>
           <article className="tile tile-groups" data-reveal>
             <div className="tile-icon"><Users size={20} /></div>
             <h3>Groups for every circle</h3>
@@ -222,9 +234,9 @@ function Features() {
             <h3>Fewer payments, same result</h3>
             <p>Debt simplification turns a tangle of IOUs into the shortest list of transfers.</p>
             <div className="simplify">
-              <div className="simp-col"><span className="simp-n">6</span><span className="subtle">IOUs</span></div>
+              <div className="simp-col"><CountTo to={6} from={0} className="simp-n" /><span className="subtle">IOUs</span></div>
               <ArrowRight size={18} className="subtle" />
-              <div className="simp-col"><span className="simp-n lime-text">2</span><span className="subtle">payments</span></div>
+              <div className="simp-col"><CountTo to={2} from={6} className="simp-n lime-text" /><span className="subtle">payments</span></div>
             </div>
           </article>
 

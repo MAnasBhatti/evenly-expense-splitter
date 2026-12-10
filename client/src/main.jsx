@@ -8,6 +8,7 @@ import { warmUp } from './lib/api.js';
 import './styles/base.css';
 import './styles/landing.css';
 import './styles/app.css';
+import './styles/motion.css';
 
 warmUp();
 
